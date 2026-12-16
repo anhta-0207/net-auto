@@ -1,0 +1,67 @@
+$ docker compose exec -T netauto python -u verify.py --save
+
+##### Attempt 1/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[PASS] R1-4289: route to R3-4289 LAN 10.142.189.128/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[PASS] R2-4289: route to R3-4289 LAN 10.142.189.128/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+
+RESULT: PASS
+R1-4289: configuration saved
+R2-4289: configuration saved
+R3-4289: configuration saved
+(mã thoát: 0)
+
+$ ls -l scripts/backups
+total 24
+-rw-r--r-- 1 root root 169 Dec 16 09:11 R1-4289-20261216-091144.cfg
+-rw-r--r-- 1 root root 386 Dec 16 12:54 R1-4289-20261216-125419.cfg
+-rw-r--r-- 1 root root 169 Dec 16 09:11 R2-4289-20261216-091144.cfg
+-rw-r--r-- 1 root root 388 Dec 16 12:54 R2-4289-20261216-125419.cfg
+-rw-r--r-- 1 root root 169 Dec 16 09:11 R3-4289-20261216-091144.cfg
+-rw-r--r-- 1 root root 389 Dec 16 12:54 R3-4289-20261216-125419.cfg
+(mã thoát: 0)
+
+$ docker compose exec -T h1 ping -c 3 10.142.189.74
+PING 10.142.189.74 (10.142.189.74): 56 data bytes
+64 bytes from 10.142.189.74: seq=0 ttl=62 time=0.744 ms
+64 bytes from 10.142.189.74: seq=1 ttl=62 time=0.084 ms
+64 bytes from 10.142.189.74: seq=2 ttl=62 time=0.093 ms
+
+--- 10.142.189.74 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.084/0.307/0.744 ms
+(mã thoát: 0)
+
+$ docker compose exec -T h1 wget -qO- http://10.142.189.138
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Nhóm 4289</title></head>
+<body><h1>Nhóm 4289</h1></body>
+</html>
+(mã thoát: 0)
+
+$ docker compose exec -T h1 traceroute -n 10.142.189.138
+traceroute to 10.142.189.138 (10.142.189.138), 30 hops max, 46 byte packets
+ 1  10.142.189.1  0.007 ms  0.012 ms  0.005 ms
+ 2  10.42.89.10  0.003 ms  0.005 ms  0.002 ms
+ 3  10.142.189.138  0.002 ms  0.008 ms  0.004 ms
+(mã thoát: 0)
+

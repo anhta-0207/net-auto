@@ -1,0 +1,55 @@
+13:26:20 PING 10.142.189.138 (10.142.189.138): 56 data bytes
+13:26:20 64 bytes from 10.142.189.138: seq=0 ttl=62 time=0.139 ms
+13:26:21 64 bytes from 10.142.189.138: seq=1 ttl=62 time=0.095 ms
+13:26:22 64 bytes from 10.142.189.138: seq=2 ttl=62 time=0.157 ms
+13:26:23 64 bytes from 10.142.189.138: seq=3 ttl=62 time=0.090 ms
+13:26:24 64 bytes from 10.142.189.138: seq=4 ttl=62 time=0.096 ms
+13:26:25 64 bytes from 10.142.189.138: seq=5 ttl=62 time=0.091 ms
+13:26:26 64 bytes from 10.142.189.138: seq=6 ttl=62 time=0.094 ms
+13:26:27 64 bytes from 10.142.189.138: seq=7 ttl=62 time=0.101 ms
+13:26:28 64 bytes from 10.142.189.138: seq=8 ttl=62 time=0.136 ms
+13:26:29 64 bytes from 10.142.189.138: seq=9 ttl=62 time=0.091 ms
+13:26:30 64 bytes from 10.142.189.138: seq=10 ttl=61 time=0.157 ms
+13:26:31 64 bytes from 10.142.189.138: seq=11 ttl=61 time=0.180 ms
+13:26:32 64 bytes from 10.142.189.138: seq=12 ttl=61 time=0.099 ms
+13:26:33 64 bytes from 10.142.189.138: seq=13 ttl=61 time=0.158 ms
+13:26:34 64 bytes from 10.142.189.138: seq=14 ttl=61 time=0.127 ms
+13:26:35 64 bytes from 10.142.189.138: seq=15 ttl=61 time=0.132 ms
+13:26:36 64 bytes from 10.142.189.138: seq=16 ttl=61 time=0.382 ms
+13:26:37 64 bytes from 10.142.189.138: seq=17 ttl=61 time=0.303 ms
+13:26:38 64 bytes from 10.142.189.138: seq=18 ttl=61 time=0.519 ms
+13:26:39 64 bytes from 10.142.189.138: seq=19 ttl=61 time=0.100 ms
+13:26:40 64 bytes from 10.142.189.138: seq=20 ttl=61 time=0.236 ms
+13:26:41 64 bytes from 10.142.189.138: seq=21 ttl=61 time=0.421 ms
+13:26:42 64 bytes from 10.142.189.138: seq=22 ttl=61 time=0.121 ms
+13:26:43 64 bytes from 10.142.189.138: seq=23 ttl=61 time=0.104 ms
+13:26:44 64 bytes from 10.142.189.138: seq=24 ttl=61 time=0.121 ms
+13:26:45 64 bytes from 10.142.189.138: seq=25 ttl=61 time=0.085 ms
+13:26:46 64 bytes from 10.142.189.138: seq=26 ttl=61 time=0.126 ms
+13:26:47 64 bytes from 10.142.189.138: seq=27 ttl=61 time=0.290 ms
+13:26:48 64 bytes from 10.142.189.138: seq=28 ttl=61 time=0.084 ms
+13:26:49 64 bytes from 10.142.189.138: seq=29 ttl=61 time=0.212 ms
+13:26:50 64 bytes from 10.142.189.138: seq=30 ttl=61 time=0.170 ms
+13:26:51 64 bytes from 10.142.189.138: seq=31 ttl=61 time=0.107 ms
+13:26:52 64 bytes from 10.142.189.138: seq=32 ttl=61 time=0.352 ms
+13:26:53 64 bytes from 10.142.189.138: seq=33 ttl=61 time=0.158 ms
+13:26:54 64 bytes from 10.142.189.138: seq=34 ttl=61 time=0.272 ms
+13:26:55 64 bytes from 10.142.189.138: seq=35 ttl=61 time=0.141 ms
+13:26:56 64 bytes from 10.142.189.138: seq=36 ttl=61 time=0.099 ms
+13:26:57 64 bytes from 10.142.189.138: seq=37 ttl=61 time=0.101 ms
+13:26:58 64 bytes from 10.142.189.138: seq=38 ttl=61 time=0.240 ms
+13:26:59 64 bytes from 10.142.189.138: seq=39 ttl=61 time=0.093 ms
+13:27:00 64 bytes from 10.142.189.138: seq=40 ttl=61 time=0.101 ms
+13:27:01 64 bytes from 10.142.189.138: seq=41 ttl=61 time=0.339 ms
+13:27:02 64 bytes from 10.142.189.138: seq=42 ttl=61 time=0.125 ms
+13:27:03 64 bytes from 10.142.189.138: seq=43 ttl=61 time=0.081 ms
+13:27:04 64 bytes from 10.142.189.138: seq=44 ttl=61 time=0.128 ms
+13:27:05 64 bytes from 10.142.189.138: seq=45 ttl=61 time=0.109 ms
+13:27:06 64 bytes from 10.142.189.138: seq=46 ttl=61 time=0.099 ms
+13:27:07 64 bytes from 10.142.189.138: seq=47 ttl=61 time=0.095 ms
+13:27:08 64 bytes from 10.142.189.138: seq=48 ttl=61 time=0.172 ms
+13:27:09 64 bytes from 10.142.189.138: seq=49 ttl=61 time=0.099 ms
+13:27:10 
+13:27:10 --- 10.142.189.138 ping statistics ---
+13:27:10 50 packets transmitted, 50 packets received, 0% packet loss
+13:27:10 round-trip min/avg/max = 0.081/0.162/0.519 ms

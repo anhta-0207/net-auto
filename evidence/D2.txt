@@ -1,0 +1,194 @@
+
+[13:28:59] docker compose up -d --force-recreate --no-deps r1
+ Container da3-4289-r1-1 Recreate 
+ Container da3-4289-r1-1 Recreated 
+ Container da3-4289-r1-1 Starting 
+ Container da3-4289-r1-1 Started 
+
+[13:29:03] running-config của R1 trước khi deploy
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4.4
+frr defaults traditional
+hostname R1-4289
+no ipv6 forwarding
+service integrated-vtysh-config
+!
+end
+
+[13:29:03] Bắt đầu backup -> deploy -> verify --save
+13:29:04 r1: saved 11 lines to backups/R1-4289-20261216-132903.cfg
+13:29:04 r2: saved 23 lines to backups/R2-4289-20261216-132903.cfg
+13:29:05 r3: saved 23 lines to backups/R3-4289-20261216-132903.cfg
+13:29:05 ========== R1-4289: configuration ==========
+13:29:05 interface lo
+13:29:05  ip address 10.142.89.1/32
+13:29:05 exit
+13:29:05 router ospf
+13:29:05  ospf router-id 10.142.89.1
+13:29:05  network 10.142.89.1/32 area 0
+13:29:05  network 10.142.189.0/26 area 0
+13:29:05  network 10.42.89.0/29 area 0
+13:29:05  network 10.42.89.8/29 area 0
+13:29:05 exit
+13:29:05 ---------- R1-4289: router output ----------
+13:29:05  configure terminal
+13:29:05 R1-4289(config)#  interface lo
+13:29:05 R1-4289(config-if)#  ip address 10.142.89.1/32
+13:29:05 R1-4289(config-if)# exit
+13:29:05 R1-4289(config)# router ospf
+13:29:05 R1-4289(config-router)#  ospf router-id 10.142.89.1
+13:29:05 R1-4289(config-router)#  network 10.142.89.1/32 area 0
+13:29:05 R1-4289(config-router)#  network 10.142.189.0/26 area 0
+13:29:05 R1-4289(config-router)#  network 10.42.89.0/29 area 0
+13:29:05 R1-4289(config-router)#  network 10.42.89.8/29 area 0
+13:29:05 R1-4289(config-router)# exit
+13:29:05 R1-4289(config)#  end
+13:29:05 R1-4289# 
+13:29:05 [OK] R1-4289: applied, not saved
+13:29:06 ========== R2-4289: configuration ==========
+13:29:06 interface lo
+13:29:06  ip address 10.142.89.2/32
+13:29:06 exit
+13:29:06 router ospf
+13:29:06  ospf router-id 10.142.89.2
+13:29:06  network 10.142.89.2/32 area 0
+13:29:06  network 10.142.189.64/26 area 0
+13:29:06  network 10.42.89.0/29 area 0
+13:29:06  network 10.42.89.16/29 area 0
+13:29:06 exit
+13:29:06 ---------- R2-4289: router output ----------
+13:29:06  configure terminal
+13:29:06 R2-4289(config)#  interface lo
+13:29:06 R2-4289(config-if)#  ip address 10.142.89.2/32
+13:29:06 R2-4289(config-if)# exit
+13:29:06 R2-4289(config)# router ospf
+13:29:06 R2-4289(config-router)#  ospf router-id 10.142.89.2
+13:29:06 For this router-id change to take effect, use "clear ip ospf process" command
+13:29:06 R2-4289(config-router)#  network 10.142.89.2/32 area 0
+13:29:06 R2-4289(config-router)#  network 10.142.189.64/26 area 0
+13:29:06 R2-4289(config-router)#  network 10.42.89.0/29 area 0
+13:29:06 R2-4289(config-router)#  network 10.42.89.16/29 area 0
+13:29:06 R2-4289(config-router)# exit
+13:29:06 R2-4289(config)#  end
+13:29:06 R2-4289# 
+13:29:06 [OK] R2-4289: applied, not saved
+13:29:06 ========== R3-4289: configuration ==========
+13:29:06 interface lo
+13:29:06  ip address 10.142.89.3/32
+13:29:06 exit
+13:29:06 router ospf
+13:29:06  ospf router-id 10.142.89.3
+13:29:06  network 10.142.89.3/32 area 0
+13:29:06  network 10.142.189.128/26 area 0
+13:29:06  network 10.42.89.8/29 area 0
+13:29:06  network 10.42.89.16/29 area 0
+13:29:06 exit
+13:29:07 ---------- R3-4289: router output ----------
+13:29:07  configure terminal
+13:29:07 R3-4289(config)#  interface lo
+13:29:07 R3-4289(config-if)#  ip address 10.142.89.3/32
+13:29:07 R3-4289(config-if)# exit
+13:29:07 R3-4289(config)# router ospf
+13:29:07 R3-4289(config-router)#  ospf router-id 10.142.89.3
+13:29:07 For this router-id change to take effect, use "clear ip ospf process" command
+13:29:07 R3-4289(config-router)#  network 10.142.89.3/32 area 0
+13:29:07 R3-4289(config-router)#  network 10.142.189.128/26 area 0
+13:29:07 R3-4289(config-router)#  network 10.42.89.8/29 area 0
+13:29:07 R3-4289(config-router)#  network 10.42.89.16/29 area 0
+13:29:07 R3-4289(config-router)# exit
+13:29:07 R3-4289(config)#  end
+13:29:07 R3-4289# 
+13:29:07 [OK] R3-4289: applied, not saved
+13:29:07 
+13:29:07 ##### Attempt 1/10
+13:29:09 [PASS] R1-4289: hostname is R1-4289
+13:29:09 [FAIL] R1-4289: neighbor 10.142.89.2 is Full
+13:29:09 [FAIL] R1-4289: neighbor 10.142.89.3 is Full
+13:29:09 [FAIL] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+13:29:09 [FAIL] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+13:29:09 [FAIL] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+13:29:09 [FAIL] R1-4289: route to R3-4289 LAN 10.142.189.128/26
+13:29:09 [PASS] R2-4289: hostname is R2-4289
+13:29:09 [FAIL] R2-4289: neighbor 10.142.89.1 is Full
+13:29:09 [PASS] R2-4289: neighbor 10.142.89.3 is Full
+13:29:09 [FAIL] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+13:29:09 [FAIL] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+13:29:09 [PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+13:29:09 [PASS] R2-4289: route to R3-4289 LAN 10.142.189.128/26
+13:29:09 [PASS] R3-4289: hostname is R3-4289
+13:29:09 [FAIL] R3-4289: neighbor 10.142.89.1 is Full
+13:29:09 [PASS] R3-4289: neighbor 10.142.89.2 is Full
+13:29:09 [FAIL] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+13:29:09 [FAIL] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+13:29:09 [PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+13:29:09 [PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+13:29:09 Not ready yet, waiting 10 seconds...
+13:29:19 
+13:29:19 ##### Attempt 2/10
+13:29:21 [PASS] R1-4289: hostname is R1-4289
+13:29:21 [PASS] R1-4289: neighbor 10.142.89.2 is Full
+13:29:21 [PASS] R1-4289: neighbor 10.142.89.3 is Full
+13:29:21 [PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+13:29:21 [PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+13:29:21 [PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+13:29:21 [PASS] R1-4289: route to R3-4289 LAN 10.142.189.128/26
+13:29:21 [PASS] R2-4289: hostname is R2-4289
+13:29:21 [PASS] R2-4289: neighbor 10.142.89.1 is Full
+13:29:21 [PASS] R2-4289: neighbor 10.142.89.3 is Full
+13:29:21 [FAIL] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+13:29:21 [FAIL] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+13:29:21 [PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+13:29:21 [PASS] R2-4289: route to R3-4289 LAN 10.142.189.128/26
+13:29:21 [PASS] R3-4289: hostname is R3-4289
+13:29:21 [PASS] R3-4289: neighbor 10.142.89.1 is Full
+13:29:21 [PASS] R3-4289: neighbor 10.142.89.2 is Full
+13:29:21 [FAIL] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+13:29:21 [FAIL] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+13:29:21 [PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+13:29:21 [PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+13:29:21 Not ready yet, waiting 10 seconds...
+13:29:31 
+13:29:31 ##### Attempt 3/10
+13:29:32 [PASS] R1-4289: hostname is R1-4289
+13:29:32 [PASS] R1-4289: neighbor 10.142.89.2 is Full
+13:29:32 [PASS] R1-4289: neighbor 10.142.89.3 is Full
+13:29:32 [PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+13:29:32 [PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+13:29:32 [PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+13:29:32 [PASS] R1-4289: route to R3-4289 LAN 10.142.189.128/26
+13:29:32 [PASS] R2-4289: hostname is R2-4289
+13:29:32 [PASS] R2-4289: neighbor 10.142.89.1 is Full
+13:29:32 [PASS] R2-4289: neighbor 10.142.89.3 is Full
+13:29:32 [PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+13:29:32 [PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+13:29:32 [PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+13:29:32 [PASS] R2-4289: route to R3-4289 LAN 10.142.189.128/26
+13:29:32 [PASS] R3-4289: hostname is R3-4289
+13:29:32 [PASS] R3-4289: neighbor 10.142.89.1 is Full
+13:29:32 [PASS] R3-4289: neighbor 10.142.89.2 is Full
+13:29:32 [PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+13:29:33 [PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+13:29:33 [PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+13:29:33 [PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+13:29:33 
+13:29:33 RESULT: PASS
+13:29:33 R1-4289: configuration saved
+13:29:33 R2-4289: configuration saved
+13:29:34 R3-4289: configuration saved
+13:29:34 Mã thoát: 0
+
+[13:29:34] Xong, đã lưu: 31.1 s từ backup.py, 34.7 s từ lúc tạo lại R1
+10.42.89.0/29 dev eth2 proto kernel scope link src 10.42.89.1 
+10.42.89.8/29 dev eth3 proto kernel scope link src 10.42.89.9 
+10.42.89.16/29 nhid 22 proto ospf metric 20 
+	nexthop via 10.42.89.2 dev eth2 weight 1 
+	nexthop via 10.42.89.10 dev eth3 weight 1 
+10.142.89.2 nhid 23 via 10.42.89.2 dev eth2 proto ospf metric 20 
+10.142.89.3 nhid 24 via 10.42.89.10 dev eth3 proto ospf metric 20 
+10.142.189.0/26 dev eth0 proto kernel scope link src 10.142.189.1 
+10.142.189.64/26 nhid 23 via 10.42.89.2 dev eth2 proto ospf metric 20 
+10.142.189.128/26 nhid 24 via 10.42.89.10 dev eth3 proto ospf metric 20 
+172.20.89.0/24 dev eth1 proto kernel scope link src 172.20.89.11 

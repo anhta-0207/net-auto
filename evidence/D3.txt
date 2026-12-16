@@ -1,0 +1,84 @@
+
+[13:29:34] Kiểm tra mạng trước khi gây sự cố
+RESULT: PASS
+
+[13:29:36] Trước sự cố
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.142.89.2       1 Full/DR         17.867s           37.132s 10.42.89.2      eth2:10.42.89.1                      0     0     0
+10.142.89.3       1 Full/DR         17.867s           38.498s 10.42.89.10     eth3:10.42.89.9                      0     0     0
+
+traceroute to 10.142.189.74 (10.142.189.74), 30 hops max, 46 byte packets
+ 1  10.142.189.1  0.015 ms  0.017 ms  0.008 ms
+ 2  10.42.89.2  0.004 ms  0.004 ms  0.007 ms
+ 3  10.142.189.74  0.011 ms  0.008 ms  0.005 ms
+
+[13:29:47] docker pause da3-4289-r2-1
+da3-4289-r2-1
+Chờ R1 và R3 hết dead interval, tối đa khoảng 40 giây...
+
+[13:30:02] 15 s sau khi pause (xem Dead Time)
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.142.89.2       1 Full/DR         43.241s           21.759s 10.42.89.2      eth2:10.42.89.1                      0     0     0
+10.142.89.3       1 Full/DR         43.241s           33.123s 10.42.89.10     eth3:10.42.89.9                      0     0     0
+
+
+[13:30:24] r1 mất neighbor 10.142.89.2 sau 37.1 s
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.142.89.3       1 Full/DR         1m05s             30.963s 10.42.89.10     eth3:10.42.89.9                      1     0     0
+
+10.42.89.0/29 dev eth2 proto kernel scope link src 10.42.89.1 
+10.42.89.8/29 dev eth3 proto kernel scope link src 10.42.89.9 
+10.42.89.16/29 nhid 24 via 10.42.89.10 dev eth3 proto ospf metric 20 
+10.142.89.3 nhid 24 via 10.42.89.10 dev eth3 proto ospf metric 20 
+10.142.189.0/26 dev eth0 proto kernel scope link src 10.142.189.1 
+10.142.189.128/26 nhid 24 via 10.42.89.10 dev eth3 proto ospf metric 20 
+172.20.89.0/24 dev eth1 proto kernel scope link src 172.20.89.11 
+
+[13:30:24] r3 mất neighbor 10.142.89.2 sau 37.5 s
+10.42.89.0/29 dev eth2 proto kernel scope link src 10.42.89.1 
+10.42.89.8/29 dev eth3 proto kernel scope link src 10.42.89.9 
+10.42.89.16/29 nhid 24 via 10.42.89.10 dev eth3 proto ospf metric 20 
+10.142.89.3 nhid 24 via 10.42.89.10 dev eth3 proto ospf metric 20 
+10.142.189.0/26 dev eth0 proto kernel scope link src 10.142.189.1 
+10.142.189.128/26 nhid 24 via 10.42.89.10 dev eth3 proto ospf metric 20 
+172.20.89.0/24 dev eth1 proto kernel scope link src 172.20.89.11 
+
+[13:30:44] docker unpause da3-4289-r2-1
+da3-4289-r2-1
+Chờ 60 giây cho OSPF hội tụ lại...
+
+[13:31:45] Gói ping bị mất
+13:31:45 128 packets transmitted, 87 packets received, 32% packet loss
+Mất seq 47-87 (41 gói): trả lời cuối 13:30:23, thông lại 13:31:05
+
+[13:31:45] verify.py
+
+##### Attempt 1/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[PASS] R1-4289: route to R3-4289 LAN 10.142.189.128/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[PASS] R2-4289: route to R3-4289 LAN 10.142.189.128/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+
+RESULT: PASS
+
+[13:31:47] Mã thoát: 0

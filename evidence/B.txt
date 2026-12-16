@@ -1,0 +1,288 @@
+$ docker compose exec -T netauto python -u backup.py
+r1: saved 23 lines to backups/R1-4289-20261216-125419.cfg
+r2: saved 23 lines to backups/R2-4289-20261216-125419.cfg
+r3: saved 23 lines to backups/R3-4289-20261216-125419.cfg
+(mã thoát: 0)
+
+$ docker compose exec -T netauto python -u deploy.py --dry-run
+========== R1-4289: configuration ==========
+interface lo
+ ip address 10.142.89.1/32
+exit
+router ospf
+ ospf router-id 10.142.89.1
+ network 10.142.89.1/32 area 0
+ network 10.142.189.0/26 area 0
+ network 10.42.89.0/29 area 0
+ network 10.42.89.8/29 area 0
+exit
+========== R2-4289: configuration ==========
+interface lo
+ ip address 10.142.89.2/32
+exit
+router ospf
+ ospf router-id 10.142.89.2
+ network 10.142.89.2/32 area 0
+ network 10.142.189.64/26 area 0
+ network 10.42.89.0/29 area 0
+ network 10.42.89.16/29 area 0
+exit
+========== R3-4289: configuration ==========
+interface lo
+ ip address 10.142.89.3/32
+exit
+router ospf
+ ospf router-id 10.142.89.3
+ network 10.142.89.3/32 area 0
+ network 10.142.189.128/26 area 0
+ network 10.42.89.8/29 area 0
+ network 10.42.89.16/29 area 0
+exit
+(mã thoát: 0)
+
+$ docker compose exec -T netauto python -u deploy.py
+========== R1-4289: configuration ==========
+interface lo
+ ip address 10.142.89.1/32
+exit
+router ospf
+ ospf router-id 10.142.89.1
+ network 10.142.89.1/32 area 0
+ network 10.142.189.0/26 area 0
+ network 10.42.89.0/29 area 0
+ network 10.42.89.8/29 area 0
+exit
+---------- R1-4289: router output ----------
+ configure terminal
+R1-4289(config)#  interface lo
+R1-4289(config-if)#  ip address 10.142.89.1/32
+R1-4289(config-if)# exit
+R1-4289(config)# router ospf
+R1-4289(config-router)#  ospf router-id 10.142.89.1
+For this router-id change to take effect, use "clear ip ospf process" command
+R1-4289(config-router)#  network 10.142.89.1/32 area 0
+R1-4289(config-router)#  network 10.142.189.0/26 area 0
+R1-4289(config-router)#  network 10.42.89.0/29 area 0
+R1-4289(config-router)#  network 10.42.89.8/29 area 0
+R1-4289(config-router)# exit
+R1-4289(config)#  end
+R1-4289# 
+[OK] R1-4289: applied, not saved
+========== R2-4289: configuration ==========
+interface lo
+ ip address 10.142.89.2/32
+exit
+router ospf
+ ospf router-id 10.142.89.2
+ network 10.142.89.2/32 area 0
+ network 10.142.189.64/26 area 0
+ network 10.42.89.0/29 area 0
+ network 10.42.89.16/29 area 0
+exit
+---------- R2-4289: router output ----------
+ configure terminal
+R2-4289(config)#  interface lo
+R2-4289(config-if)#  ip address 10.142.89.2/32
+R2-4289(config-if)# exit
+R2-4289(config)# router ospf
+R2-4289(config-router)#  ospf router-id 10.142.89.2
+For this router-id change to take effect, use "clear ip ospf process" command
+R2-4289(config-router)#  network 10.142.89.2/32 area 0
+R2-4289(config-router)#  network 10.142.189.64/26 area 0
+R2-4289(config-router)#  network 10.42.89.0/29 area 0
+R2-4289(config-router)#  network 10.42.89.16/29 area 0
+R2-4289(config-router)# exit
+R2-4289(config)#  end
+R2-4289# 
+[OK] R2-4289: applied, not saved
+========== R3-4289: configuration ==========
+interface lo
+ ip address 10.142.89.3/32
+exit
+router ospf
+ ospf router-id 10.142.89.3
+ network 10.142.89.3/32 area 0
+ network 10.142.189.128/26 area 0
+ network 10.42.89.8/29 area 0
+ network 10.42.89.16/29 area 0
+exit
+---------- R3-4289: router output ----------
+ configure terminal
+R3-4289(config)#  interface lo
+R3-4289(config-if)#  ip address 10.142.89.3/32
+R3-4289(config-if)# exit
+R3-4289(config)# router ospf
+R3-4289(config-router)#  ospf router-id 10.142.89.3
+For this router-id change to take effect, use "clear ip ospf process" command
+R3-4289(config-router)#  network 10.142.89.3/32 area 0
+R3-4289(config-router)#  network 10.142.189.128/26 area 0
+R3-4289(config-router)#  network 10.42.89.8/29 area 0
+R3-4289(config-router)#  network 10.42.89.16/29 area 0
+R3-4289(config-router)# exit
+R3-4289(config)#  end
+R3-4289# 
+[OK] R3-4289: applied, not saved
+(mã thoát: 0)
+
+$ docker compose exec -T netauto python -u deploy.py
+========== R1-4289: configuration ==========
+interface lo
+ ip address 10.142.89.1/32
+exit
+router ospf
+ ospf router-id 10.142.89.1
+ network 10.142.89.1/32 area 0
+ network 10.142.189.0/26 area 0
+ network 10.42.89.0/29 area 0
+ network 10.42.89.8/29 area 0
+exit
+---------- R1-4289: router output ----------
+ configure terminal
+R1-4289(config)#  interface lo
+R1-4289(config-if)#  ip address 10.142.89.1/32
+R1-4289(config-if)# exit
+R1-4289(config)# router ospf
+R1-4289(config-router)#  ospf router-id 10.142.89.1
+For this router-id change to take effect, use "clear ip ospf process" command
+R1-4289(config-router)#  network 10.142.89.1/32 area 0
+R1-4289(config-router)#  network 10.142.189.0/26 area 0
+R1-4289(config-router)#  network 10.42.89.0/29 area 0
+R1-4289(config-router)#  network 10.42.89.8/29 area 0
+R1-4289(config-router)# exit
+R1-4289(config)#  end
+R1-4289# 
+[OK] R1-4289: applied, not saved
+========== R2-4289: configuration ==========
+interface lo
+ ip address 10.142.89.2/32
+exit
+router ospf
+ ospf router-id 10.142.89.2
+ network 10.142.89.2/32 area 0
+ network 10.142.189.64/26 area 0
+ network 10.42.89.0/29 area 0
+ network 10.42.89.16/29 area 0
+exit
+---------- R2-4289: router output ----------
+ configure terminal
+R2-4289(config)#  interface lo
+R2-4289(config-if)#  ip address 10.142.89.2/32
+R2-4289(config-if)# exit
+R2-4289(config)# router ospf
+R2-4289(config-router)#  ospf router-id 10.142.89.2
+For this router-id change to take effect, use "clear ip ospf process" command
+R2-4289(config-router)#  network 10.142.89.2/32 area 0
+R2-4289(config-router)#  network 10.142.189.64/26 area 0
+R2-4289(config-router)#  network 10.42.89.0/29 area 0
+R2-4289(config-router)#  network 10.42.89.16/29 area 0
+R2-4289(config-router)# exit
+R2-4289(config)#  end
+R2-4289# 
+[OK] R2-4289: applied, not saved
+========== R3-4289: configuration ==========
+interface lo
+ ip address 10.142.89.3/32
+exit
+router ospf
+ ospf router-id 10.142.89.3
+ network 10.142.89.3/32 area 0
+ network 10.142.189.128/26 area 0
+ network 10.42.89.8/29 area 0
+ network 10.42.89.16/29 area 0
+exit
+---------- R3-4289: router output ----------
+ configure terminal
+R3-4289(config)#  interface lo
+R3-4289(config-if)#  ip address 10.142.89.3/32
+R3-4289(config-if)# exit
+R3-4289(config)# router ospf
+R3-4289(config-router)#  ospf router-id 10.142.89.3
+For this router-id change to take effect, use "clear ip ospf process" command
+R3-4289(config-router)#  network 10.142.89.3/32 area 0
+R3-4289(config-router)#  network 10.142.189.128/26 area 0
+R3-4289(config-router)#  network 10.42.89.8/29 area 0
+R3-4289(config-router)#  network 10.42.89.16/29 area 0
+R3-4289(config-router)# exit
+R3-4289(config)#  end
+R3-4289# 
+[OK] R3-4289: applied, not saved
+(mã thoát: 0)
+
+$ docker compose exec -T r1 vtysh -c show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4.4
+frr defaults traditional
+hostname R1-4289
+no ipv6 forwarding
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.142.89.1/32
+exit
+!
+router ospf
+ ospf router-id 10.142.89.1
+ network 10.42.89.0/29 area 0
+ network 10.42.89.8/29 area 0
+ network 10.142.89.1/32 area 0
+ network 10.142.189.0/26 area 0
+exit
+!
+end
+(mã thoát: 0)
+
+$ docker compose exec -T r2 vtysh -c show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4.4
+frr defaults traditional
+hostname R2-4289
+no ipv6 forwarding
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.142.89.2/32
+exit
+!
+router ospf
+ ospf router-id 10.142.89.2
+ network 10.42.89.0/29 area 0
+ network 10.42.89.16/29 area 0
+ network 10.142.89.2/32 area 0
+ network 10.142.189.64/26 area 0
+exit
+!
+end
+(mã thoát: 0)
+
+$ docker compose exec -T r3 vtysh -c show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 8.4.4
+frr defaults traditional
+hostname R3-4289
+no ipv6 forwarding
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.142.89.3/32
+exit
+!
+router ospf
+ ospf router-id 10.142.89.3
+ network 10.42.89.8/29 area 0
+ network 10.42.89.16/29 area 0
+ network 10.142.89.3/32 area 0
+ network 10.142.189.128/26 area 0
+exit
+!
+end
+(mã thoát: 0)
+

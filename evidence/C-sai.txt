@@ -1,0 +1,251 @@
+$ diff /tmp/tmp.XFRWWZ4m12 scripts/inventory.yaml
+18c18
+<     lan: 10.142.189.128/26
+---
+>     lan: 10.142.189.192/26
+(mã thoát: 1)
+
+$ docker compose exec -T netauto python -u verify.py
+
+##### Attempt 1/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 2/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 3/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 4/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 5/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 6/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 7/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 8/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 9/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+Not ready yet, waiting 10 seconds...
+
+##### Attempt 10/10
+[PASS] R1-4289: hostname is R1-4289
+[PASS] R1-4289: neighbor 10.142.89.2 is Full
+[PASS] R1-4289: neighbor 10.142.89.3 is Full
+[PASS] R1-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R1-4289: route to R2-4289 LAN 10.142.189.64/26
+[PASS] R1-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R1-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R2-4289: hostname is R2-4289
+[PASS] R2-4289: neighbor 10.142.89.1 is Full
+[PASS] R2-4289: neighbor 10.142.89.3 is Full
+[PASS] R2-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R2-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R2-4289: route to R3-4289 loopback 10.142.89.3/32
+[FAIL] R2-4289: route to R3-4289 LAN 10.142.189.192/26
+[PASS] R3-4289: hostname is R3-4289
+[PASS] R3-4289: neighbor 10.142.89.1 is Full
+[PASS] R3-4289: neighbor 10.142.89.2 is Full
+[PASS] R3-4289: route to R1-4289 loopback 10.142.89.1/32
+[PASS] R3-4289: route to R1-4289 LAN 10.142.189.0/26
+[PASS] R3-4289: route to R2-4289 loopback 10.142.89.2/32
+[PASS] R3-4289: route to R2-4289 LAN 10.142.189.64/26
+
+RESULT: FAIL
+(mã thoát: 1)
+

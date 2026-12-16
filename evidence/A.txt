@@ -1,0 +1,41 @@
+$ docker compose ps
+NAME                 IMAGE               COMMAND                  SERVICE   CREATED       STATUS          PORTS
+da3-4289-h1-1        alpine:3.20         "sh -c 'ip route rep…"   h1        4 hours ago   Up 29 minutes   
+da3-4289-h2-1        alpine:3.20         "sh -c 'ip route rep…"   h2        4 hours ago   Up 29 minutes   
+da3-4289-netauto-1   da3-netauto:1.0     "sleep infinity"         netauto   4 hours ago   Up 29 minutes   
+da3-4289-r1-1        da3-router:1.0      "sh -c 'ip route del…"   r1        4 hours ago   Up 29 minutes   22/tcp
+da3-4289-r2-1        da3-router:1.0      "sh -c 'ip route del…"   r2        4 hours ago   Up 29 minutes   22/tcp
+da3-4289-r3-1        da3-router:1.0      "sh -c 'ip route del…"   r3        4 hours ago   Up 29 minutes   22/tcp
+da3-4289-srv3-1      nginx:1.27-alpine   "/docker-entrypoint.…"   srv3      4 hours ago   Up 29 minutes   80/tcp
+(mã thoát: 0)
+
+$ docker network ls --filter name=da3-4289
+NETWORK ID     NAME            DRIVER    SCOPE
+8d5ca5942852   da3-4289_l12    bridge    local
+31f01a390d73   da3-4289_l13    bridge    local
+5fd8a76c9be2   da3-4289_l23    bridge    local
+8b91e8ea6243   da3-4289_lan1   bridge    local
+da35ef82cf16   da3-4289_lan2   bridge    local
+56fee606bb64   da3-4289_lan3   bridge    local
+d2650c01dcd7   da3-4289_mgmt   bridge    local
+(mã thoát: 0)
+
+$ docker compose exec -T h1 ip route
+default via 10.142.189.1 dev eth0 
+10.142.189.0/26 dev eth0 scope link  src 10.142.189.10 
+(mã thoát: 0)
+
+$ docker compose exec -T r1 ip route
+10.42.89.0/29 dev eth1 proto kernel scope link src 10.42.89.1 
+10.42.89.8/29 dev eth2 proto kernel scope link src 10.42.89.9 
+10.42.89.16/29 nhid 29 proto ospf metric 20 
+	nexthop via 10.42.89.10 dev eth2 weight 1 
+	nexthop via 10.42.89.2 dev eth1 weight 1 
+10.142.89.2 nhid 30 via 10.42.89.2 dev eth1 proto ospf metric 20 
+10.142.89.3 nhid 22 via 10.42.89.10 dev eth2 proto ospf metric 20 
+10.142.189.0/26 dev eth3 proto kernel scope link src 10.142.189.1 
+10.142.189.64/26 nhid 30 via 10.42.89.2 dev eth1 proto ospf metric 20 
+10.142.189.128/26 nhid 22 via 10.42.89.10 dev eth2 proto ospf metric 20 
+172.20.89.0/24 dev eth0 proto kernel scope link src 172.20.89.11 
+(mã thoát: 0)
+
