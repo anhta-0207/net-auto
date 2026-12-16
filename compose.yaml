@@ -1,0 +1,109 @@
+name: da3-4289
+
+x-router: &router
+  build: ./router
+  image: da3-router:1.0
+  cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+  sysctls:
+    net.ipv4.ip_forward: 1
+  environment:
+    NET_PASS: ${NET_PASS:-}
+  # Xóa default route của Docker rồi mới khởi động FRR
+  command: sh -c "ip route del default; exec /start.sh"
+
+services:
+  r1:
+    <<: *router
+    hostname: R1-4289
+    networks:
+      mgmt: {ipv4_address: 172.20.89.11}
+      l12: {ipv4_address: 10.42.89.1}
+      l13: {ipv4_address: 10.42.89.9}
+      lan1: {ipv4_address: 10.142.189.1}
+
+  r2:
+    <<: *router
+    hostname: R2-4289
+    networks:
+      mgmt: {ipv4_address: 172.20.89.12}
+      l12: {ipv4_address: 10.42.89.2}
+      l23: {ipv4_address: 10.42.89.17}
+      lan2: {ipv4_address: 10.142.189.65}
+
+  r3:
+    <<: *router
+    hostname: R3-4289
+    networks:
+      mgmt: {ipv4_address: 172.20.89.13}
+      l13: {ipv4_address: 10.42.89.10}
+      l23: {ipv4_address: 10.42.89.18}
+      lan3: {ipv4_address: 10.142.189.129}
+
+  h1:
+    image: alpine:3.20
+    hostname: h1
+    init: true
+    cap_add: [NET_ADMIN]
+    command: sh -c "ip route replace default via 10.142.189.1 && exec sleep infinity"
+    networks:
+      lan1: {ipv4_address: 10.142.189.10}
+
+  h2:
+    image: alpine:3.20
+    hostname: h2
+    init: true
+    cap_add: [NET_ADMIN]
+    command: sh -c "ip route replace default via 10.142.189.65 && exec sleep infinity"
+    networks:
+      lan2: {ipv4_address: 10.142.189.74}
+
+  srv3:
+    image: nginx:1.27-alpine
+    hostname: srv3
+    cap_add: [NET_ADMIN]
+    command: ["sh", "-c", "ip route replace default via 10.142.189.129 && exec nginx -g 'daemon off;'"]
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+    networks:
+      lan3: {ipv4_address: 10.142.189.138}
+
+  netauto:
+    build: ./netauto
+    image: da3-netauto:1.0
+    hostname: netauto
+    environment:
+      NET_PASS: ${NET_PASS:-}
+    volumes:
+      - ./scripts:/lab
+    networks:
+      mgmt: {ipv4_address: 172.20.89.10}
+
+networks:
+  mgmt:
+    ipam:
+      config: [{subnet: 172.20.89.0/24, gateway: 172.20.89.254}]
+  l12:
+    driver_opts: &routed
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config: [{subnet: 10.42.89.0/29, gateway: 10.42.89.6}]
+  l13:
+    driver_opts: *routed
+    ipam:
+      config: [{subnet: 10.42.89.8/29, gateway: 10.42.89.14}]
+  l23:
+    driver_opts: *routed
+    ipam:
+      config: [{subnet: 10.42.89.16/29, gateway: 10.42.89.22}]
+  lan1:
+    driver_opts: *routed
+    ipam:
+      config: [{subnet: 10.142.189.0/26, gateway: 10.142.189.62}]
+  lan2:
+    driver_opts: *routed
+    ipam:
+      config: [{subnet: 10.142.189.64/26, gateway: 10.142.189.126}]
+  lan3:
+    driver_opts: *routed
+    ipam:
+      config: [{subnet: 10.142.189.128/26, gateway: 10.142.189.190}]
