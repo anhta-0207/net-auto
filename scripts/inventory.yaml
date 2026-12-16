@@ -1,0 +1,24 @@
+# Lab inventory: one entry per router.
+#   host           management IP that the scripts connect to
+#   loopback       loopback address configured in Part B
+#   ospf_networks  networks advertised into OSPF area 0 in Part B
+routers:
+  r1:
+    host: 172.30.10.11
+    loopback: 1.1.1.1
+    ospf_networks:
+      - 10.0.12.0/24
+  r2:
+    host: 172.30.10.12
+    loopback: 2.2.2.2
+    ospf_networks:
+      - 10.0.12.0/24
+
+# Part C: NETCONF device (Netopeer2). It stores configuration, it does not route.
+netconf:
+  nc1:
+    host: 172.30.10.20
+    interfaces:
+      - name: lo1
+        ip: 1.1.1.1
+        prefix: 32

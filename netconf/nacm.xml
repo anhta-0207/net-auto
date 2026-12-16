@@ -1,0 +1,4 @@
+<!-- Lab only: let every NETCONF user change the configuration -->
+<nacm xmlns="urn:ietf:params:xml:ns:yang:ietf-netconf-acm">
+  <write-default>permit</write-default>
+</nacm>

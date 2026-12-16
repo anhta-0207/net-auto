@@ -1,0 +1,16 @@
+<config xmlns="urn:ietf:params:xml:ns:netconf:base:1.0">
+  <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
+{% for intf in interfaces %}
+    <interface>
+      <name>{{ intf.name }}</name>
+      <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:softwareLoopback</type>
+      <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
+        <address>
+          <ip>{{ intf.ip }}</ip>
+          <prefix-length>{{ intf.prefix }}</prefix-length>
+        </address>
+      </ipv4>
+    </interface>
+{% endfor %}
+  </interfaces>
+</config>

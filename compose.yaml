@@ -1,0 +1,70 @@
+# Network automation lab: two FRRouting routers and one automation host
+name: netauto
+
+services:
+  r1:
+    build: ./router
+    image: netauto-router:1.0
+    hostname: r1
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]   # needed by FRR
+    sysctls:
+      net.ipv4.ip_forward: 1
+    environment:
+      NET_PASS: ${NET_PASS:-}   # set on the laptop before "docker compose up"
+    ports:
+      - "127.0.0.1:2201:22"     # ssh from the laptop: port 2201 -> r1
+    networks:
+      mgmt:
+        ipv4_address: 172.30.10.11
+      link12:
+        ipv4_address: 10.0.12.1
+
+  r2:
+    build: ./router
+    image: netauto-router:1.0
+    hostname: r2
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]   # needed by FRR
+    sysctls:
+      net.ipv4.ip_forward: 1
+    environment:
+      NET_PASS: ${NET_PASS:-}   # set on the laptop before "docker compose up"
+    ports:
+      - "127.0.0.1:2202:22"     # ssh from the laptop: port 2202 -> r2
+    networks:
+      mgmt:
+        ipv4_address: 172.30.10.12
+      link12:
+        ipv4_address: 10.0.12.2
+
+  nc1:
+    build: ./netconf
+    image: netauto-netconf:1.0
+    hostname: nc1
+    environment:
+      NET_PASS: ${NET_PASS:-}   # set on the laptop before "docker compose up"
+    networks:
+      mgmt:
+        ipv4_address: 172.30.10.20
+
+  netauto:
+    build: ./netauto
+    image: netauto-host:1.0
+    hostname: netauto
+    environment:
+      NET_PASS: ${NET_PASS:-}   # set on the laptop before "docker compose up"
+    volumes:
+      - ./scripts:/lab          # scripts on the laptop appear in /lab
+    networks:
+      mgmt:
+        ipv4_address: 172.30.10.10
+
+networks:
+  mgmt:                         # management network: netauto <-> routers
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24
+  link12:                       # link between r1 and r2 (OSPF runs here)
+    ipam:
+      config:
+        - subnet: 10.0.12.0/24
+          gateway: 10.0.12.254
